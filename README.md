@@ -78,14 +78,14 @@ python regression_assignment.py
 
 ### ۲. تشخیص عملکرد مدل‌ها و باقیمانده‌ها (`Actual vs. Predicted` و `Residuals vs. Fitted`)
 
-![Regression model diagnostics](figures/fig2_diagnostics.png)
+![Regression model diagnostics](Figures/Figure_2.png)
 
 * **نمودارهای بالا (`Predicted vs. Actual`):** مدل‌های خطی (`Custom GD` و `OLS`) به دلیل وجود جمله غیرخطی $X_3^2$ خطای بیشتری دارند، در حالی که مدل‌های درجه ۲ (`Polynomial` و `Ridge`) به خط مرجع نزدیک‌ترند و `RMSE` و `MAE` بهتری می‌دهند.
 * **نمودارهای پایین (`Residuals vs. Fitted`):** نقطه پرت نگهداری‌شده در مجموعه تست (نقطه قرمز) باقیمانده بزرگی ایجاد می‌کند و در مدل‌های درجه ۲ پراکندگی باقیمانده‌ها نسبت به مدل‌های خطی منظم‌تر و متراکم‌تر شده است.
 
 ### ۳. روند همگرایی گرادیان کاهشی (`Custom gradient-descent training loss`)
 
-![Custom gradient-descent training loss](figures/fig3_gd_loss.png)
+![Custom gradient-descent training loss](Figures/Figure_3.png)
 
 * کاهش سریع تابع هزینه (`MSE / 2` در مقیاس لگاریتمی) در تکرارهای اولیه و تثبیت کامل آن تا تکرار `5000` نشان می‌دهد نرخ یادگیری (`0.03`) و استانداردسازی ویژگی‌ها باعث همگرایی پایدار و بدون واگرایی شده است.
 
