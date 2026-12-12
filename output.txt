@@ -1,0 +1,52 @@
+Generated dataset saved to: dataset.csv
+==============================================================================
+SYNTHETIC REGRESSION ASSIGNMENT
+==============================================================================
+Dataset: 200 rows, 4 features; seed=42
+Known injected target outliers: [37, 68, 79, 127, 139] (exactly 5)
+X1/X2 Pearson correlation: 0.999933
+Train/test rows: 150/50; training rows removed by IQR: 8
+IQR removals: 4 injected outlier(s), 4 other high/low target row(s)
+Known injected outliers in train/test: 4/1
+
+Held-out metrics (same test observations in both training scenarios):
+        Training data                 Model  RMSE   MAE    R2
+    All training rows    Custom GD (linear) 8.503 5.308 0.124
+    All training rows          OLS (linear) 8.451 5.229 0.134
+    All training rows Polynomial (degree 2) 8.096 4.527 0.205
+    All training rows      Ridge (degree 2) 8.081 4.224 0.208
+IQR-filtered training    Custom GD (linear) 8.856 4.997 0.049
+IQR-filtered training          OLS (linear) 8.807 4.857 0.060
+IQR-filtered training Polynomial (degree 2) 7.383 2.995 0.339
+IQR-filtered training      Ridge (degree 2) 7.399 3.052 0.336
+
+Validation metrics used for model selection (IQR-filtered fit subset; known validation inliers only):
+                Model  RMSE   MAE     R2
+   Custom GD (linear) 5.375 4.181  0.003
+         OLS (linear) 5.387 4.260 -0.001
+Polynomial (degree 2) 3.652 2.530  0.540
+     Ridge (degree 2) 3.548 2.393  0.566
+
+Metrics on known inlier observations from the held-out set
+(models trained on all training rows; one injected outlier is excluded):
+                Model  RMSE   MAE    R2
+   Custom GD (linear) 5.369 4.459 0.131
+         OLS (linear) 5.284 4.378 0.158
+Polynomial (degree 2) 5.004 3.696 0.245
+     Ridge (degree 2) 4.729 3.359 0.326
+
+==============================================================================
+CONCEPTUAL ANALYSIS
+==============================================================================
+Q1: Why can R2 be high while coefficients are unstable?
+    X1 and X2 correlate at 0.9999; the standardized training design has condition number 178.2. When predictors carry nearly the same signal, many coefficient combinations produce similar predictions. Small data changes can therefore shift their individual OLS coefficients (here: X1=28.05, X2=-25.57) substantially without a comparable change in R2.
+
+Q2: Is Polynomial Regression always better than Linear Regression?
+    No. A polynomial model can reduce underfitting when the true pattern is nonlinear, as it is here for X3^2, but extra terms increase variance and can overfit small/noisy datasets. On this run, Ridge (degree 2) validation RMSE was 3.548, versus 5.387 for linear OLS; that supports the quadratic signal here, but does not make polynomial regression universally superior.
+
+Q3: When can removing outliers degrade model performance?
+    Removal can discard valid rare cases, truncate the target range, or remove observations that represent the real deployment population. It can also hurt when the test set still contains such cases. In this run, IQR filtering improved the Ridge (degree 2) full-test RMSE (8.081 -> 7.399); the test set was intentionally left untouched.
+
+Q4: Which model do you choose for this dataset, and why?
+    Choose Ridge (degree 2): it had the lowest known-inlier validation RMSE (3.548), with MAE=2.393 and R2=0.566. After IQR-filtered retraining, its untouched complete-test RMSE=7.399, MAE=3.052, and R2=0.336 (including the injected test outlier). Model selection used validation data; the test set remains the final comparison.
+Complete execution output saved to: output.txt
