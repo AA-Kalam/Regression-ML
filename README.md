@@ -70,7 +70,7 @@ python regression_assignment.py
 
 ### ۱. نمای کلی دیتاست تولیدشده (`Synthetic dataset overview`)
 
-![Synthetic dataset overview](figures/fig1_dataset.png)
+![Synthetic dataset overview](Figures/Figure_1.png)
 
 * **همخطی `X1` و `X2`:** پراکندگی نقاط روی یک خط راست با ضریب همبستگی پیرسون بسیار بالا (`r ≈ 0.9999`) نشان‌دهنده همخطی شدید بین این دو ویژگی است.
 * **رابطه غیرخطی `X3` با `y`:** الگوی سهمی‌وار نقاط آبی و برازش درجه‌دو نشان می‌دهد رابطه ویژگی سوم با متغیر هدف غیرخطی است.
