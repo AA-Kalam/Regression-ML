@@ -1,15 +1,3 @@
-"""
-Master's-level regression assignment: multicollinearity, non-linearity, and outliers.
-
-Colab setup (if needed):
-    %pip install numpy pandas scikit-learn matplotlib seaborn
-
-Run this file directly with Python, or copy its sections into a Colab notebook.
-The custom gradient-descent estimator uses NumPy only for scaling, fitting,
-gradient computation, and prediction. Scikit-learn is used for the comparison
-estimators, data splitting, and evaluation metrics.
-"""
-
 # %% Imports and reproducibility
 from __future__ import annotations
 
